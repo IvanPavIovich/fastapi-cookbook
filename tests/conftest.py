@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
 from src import app as app_module
+from src import database
 from src.database import get_session
 
 
@@ -30,7 +31,7 @@ def client(
         ) as session:
             yield session
 
-    monkeypatch.setattr(app_module, "engine", test_engine)
+    monkeypatch.setattr(database, "engine", test_engine)
     app_module.app.dependency_overrides[get_session] = override_get_session
 
     try:
