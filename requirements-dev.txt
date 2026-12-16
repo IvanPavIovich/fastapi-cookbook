@@ -1,0 +1,9 @@
+pytest
+requests
+black
+isort
+flake8
+flake8-bugbear
+flake8-pie
+mypy
+sqlalchemy2-stubs

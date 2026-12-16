@@ -1,0 +1,5 @@
+[flake8]
+max-line-length = 79
+extend-ignore = E203
+extend-immutable-calls = Depends, Path, fastapi.Depends, fastapi.Path
+exclude = .git,__pycache__,.venv,.pytest_cache,.mypy_cache
