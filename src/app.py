@@ -2,8 +2,7 @@
 
 from fastapi import FastAPI
 
-from src import models
-from src.database import engine
+from src import database, models
 from src.routes import router
 
 app = FastAPI(
@@ -24,11 +23,11 @@ app.include_router(router)
 @app.on_event("startup")
 async def create_tables() -> None:
     """Создаёт таблицы в базе при запуске приложения."""
-    async with engine.begin() as connection:
+    async with database.engine.begin() as connection:
         await connection.run_sync(models.Base.metadata.create_all)
 
 
 @app.on_event("shutdown")
 async def dispose_engine() -> None:
     """Закрывает соединения с базой при остановке приложения."""
-    await engine.dispose()
+    await database.engine.dispose()

@@ -1,6 +1,6 @@
 """Маршруты API кулинарной книги."""
 
-from typing import List
+from typing import Any, Dict, List, Union
 
 from fastapi import APIRouter, Depends, HTTPException, Path
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +10,10 @@ from src import models, schemas
 from src.database import get_session
 
 router = APIRouter(prefix="/recipes", tags=["Рецепты"])
+
+NOT_FOUND_RESPONSES: Dict[Union[int, str], Dict[str, Any]] = {
+    404: {"description": "Рецепт с таким идентификатором не найден"}
+}
 
 
 @router.get(
@@ -39,9 +43,7 @@ async def get_recipes(
     "/{recipe_id}",
     response_model=schemas.RecipeDetail,
     summary="Детальная информация о рецепте",
-    responses={
-        404: {"description": "Рецепт с таким идентификатором не найден"}
-    },
+    responses=NOT_FOUND_RESPONSES,
 )
 async def get_recipe(
     recipe_id: int = Path(
